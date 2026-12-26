@@ -2,20 +2,47 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>أدوات زرار المجانية | Zorar Tools</title>
   <script>
     (function () {
-      var dest = new URL("https://cream-walter-jazz-deutsche.trycloudflare.com/tools");
+      var dest = new URL("https://surrounding-writers-terrorist-progressive.trycloudflare.com/tools");
       var incoming = new URLSearchParams(window.location.search);
       incoming.forEach(function (val, key) {
         if (!dest.searchParams.has(key)) dest.searchParams.set(key, val);
       });
-      if (window.location.hash && !dest.hash) dest.hash = window.location.hash;
+      // A URL fragment is invisible to the store server. Resolve campaigns
+      // before the first request, including the flag that excludes QA visits.
+      var fragment = window.location.hash;
+      var match = /^#src=(cod|clinic|demo|facebook|instagram|tiktok|whatsapp|groups|warm|mostaql|referral|qa|fb-calc|ig-calc|fb-audit|ig-audit|fb-clinic|ig-clinic)(?:&qa=1)?$/.exec(fragment);
+      if (match) {
+        var source = match[1];
+        var params = dest.searchParams;
+        if (source === 'qa' || fragment.endsWith('&qa=1')) params.set('qa', '1');
+        if (source !== 'qa' && !params.has('utm_source')) params.set('utm_source', source);
+        // Existing product choices and the separate tools entry take priority.
+        if (dest.pathname === '/' && !params.has('product') && !dest.hash) {
+          if (source === 'cod' || source === 'clinic') {
+            var product = source === 'cod' ? 'margin-sheet' : 'clinic-system';
+            params.set('product', product);
+            dest.hash = product;
+          } else if (source.endsWith('-calc')) {
+            dest.pathname = '/tools';
+            dest.hash = 'calc';
+          } else if (source.endsWith('-clinic')) {
+            params.set('product', 'clinic-system');
+            dest.hash = 'clinic-plans';
+          } else if (source === 'demo' || source.endsWith('-audit')) {
+            dest.hash = 'free-hub';
+          }
+        }
+      }
+      if (fragment && !dest.hash) dest.hash = fragment;
       window.location.replace(dest.toString());
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=https://cream-walter-jazz-deutsche.trycloudflare.com/tools" /></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=https://surrounding-writers-terrorist-progressive.trycloudflare.com/tools" /></noscript>
   <style>
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center;
@@ -33,7 +60,7 @@
   <div>
     <h1>زرار | Zorar</h1>
     <p>جاري تحويلك إلى المتجر المباشر...</p>
-    <a href="https://cream-walter-jazz-deutsche.trycloudflare.com/tools">افتح متجر زرار الآن</a>
+    <a href="https://surrounding-writers-terrorist-progressive.trycloudflare.com/tools">افتح متجر زرار الآن</a>
   </div>
 </body>
 </html>
