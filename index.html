@@ -1,9 +1,12 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="referrer" content="no-referrer" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#10382f">
+  <link rel="icon" href="data:,">
   <title>زرار | Zorar — المتجر الرقمي</title>
   <script>
     (function () {
@@ -39,28 +42,310 @@
         }
       }
       if (fragment && !dest.hash) dest.hash = fragment;
-      window.location.replace(dest.toString());
+      var root = document.documentElement;
+      root.dataset.link = 'checking';
+      var probe = new Image();
+      var complete = false;
+      var timer = window.setTimeout(function () { finish(false); }, 4800);
+      function finish(ok) {
+        if (complete) return;
+        complete = true;
+        window.clearTimeout(timer);
+        // Never interrupt a checker session if the slow image eventually arrives.
+        if (ok && probe.naturalWidth > 0) window.location.replace(dest.toString());
+        else root.dataset.link = 'unavailable';
+      }
+      probe.onload = function () { finish(true); };
+      probe.onerror = function () { finish(false); };
+      probe.referrerPolicy = 'no-referrer';
+      probe.src = new URL('/static/zorar-logo.svg?probe=' + Date.now(), dest.origin).href;
     })();
   </script>
-  <noscript><meta http-equiv="refresh" content="0; url=https://publication-cruises-manner-rug.trycloudflare.com/" /></noscript>
   <style>
-    body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: #070709; color: #f4f0e8;
-      font-family: system-ui, -apple-system, sans-serif; text-align: center;
+    :root{--pine:#10382f;--paper:#faf6e9;--lime:#dcf584;--rust:#783215;--line:#a6b1a4}
+    *{box-sizing:border-box}
+    [hidden],:lang(ar).en,:lang(en).ar,html:not([data-link=checking]) #waiting,
+    [data-link=checking] main,[data-link=checking] .lang,html:not([data-link]) #panel,html:not([data-link]) #retry{display:none!important}
+    html{color:var(--pine);background:var(--paper);font:100%/1.55 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+    body,h1,h2,p{margin:0}body{min-height:100vh;border-block-start:7px solid var(--pine)}
+    button,a{font:inherit;font-weight:700;cursor:pointer;color:inherit;text-underline-offset:.25em}
+    button{border:0;background:none;padding:0;min-height:44px}
+    :focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+    .frame{max-width:69rem;margin-inline:auto;padding-inline:clamp(1rem,4vw,3.5rem)}
+    header,.row,.commands,.brand{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+    header{padding-block:1.1rem;border-block-end:1px solid var(--line)}
+    .brand{font:bold 1.5rem/1.2 Arial,sans-serif;gap:.55rem}
+    .brand svg{width:42px;height:42px}
+    .lang,#retry,[data-demo],[data-clear]{text-decoration:underline}
+    .lang{min-width:44px}
+    .status,#waiting{display:flex;align-items:center;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap}
+    #waiting{font-size:1.1rem;min-height:140px}
+    #waiting i{width:32px;height:5px;background:var(--pine);box-shadow:0 9px 0 #638477}
+    .status{border-block-end:1px dashed var(--line);padding-block:.5rem;color:var(--rust)}
+    .layout{display:grid;grid-template-columns:1fr 1.06fr;gap:clamp(1rem,5vw,5rem);align-items:start;padding-block:clamp(1.5rem,6vw,5rem)}
+    h1{font-size:clamp(2.1rem,4.35vw,3.8rem);line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+    p.lead{font-size:clamp(1.05rem,2vw,1.26rem);margin-top:1rem;max-inline-size:39ch}
+    .slip{margin-block-start:2rem;font-family:Consolas,"Courier New",monospace;font-weight:700;max-width:20rem;font-size:1.05rem;transform:rotate(-4deg);margin-inline:auto}
+    .slip p{border:1.5px solid var(--pine);padding:.65rem 1.05rem;background:#fffef9;display:flex;justify-content:space-between;gap:1rem}
+    .slip p+p{transform:translate(8px,5px);background:var(--lime)}
+    .slip i{background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 8px);flex:1}
+    #panel{background:#fffefa;padding:clamp(1rem,2.6vw,1.65rem);border:1px solid var(--line);box-shadow:4px 5px 0 #d7ddcc}
+    h2{font-size:1.32rem;line-height:1.35}
+    .fields{display:grid;grid-template-columns:12ch 12ch auto;padding:.5rem .6rem;background:var(--pine);color:white;font:1rem/1.55 Consolas,monospace;direction:ltr}
+    .fields>span{font:700 .94rem/1.55 "IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif}
+    textarea{display:block;font:1rem/1.8 Consolas,monospace;tab-size:12;width:100%;padding:.5rem .6rem;resize:vertical;min-height:8.4rem;background:repeating-linear-gradient(#fff 0 calc(1.8em - 1px),#e3e7df calc(1.8em - 1px) 1.8em) 0 .5rem;border:1px solid var(--line);border-top:0;color:#142a24;border-radius:0}
+    #panel label{display:block;margin:.55rem 0;font-weight:600}
+    .note{margin:.85rem 0 1rem;color:#29493f}
+    [data-compare]{padding:.66rem 1.4rem;background:var(--pine);color:#fff;border-radius:6px}
+    button:disabled{color:#68756d;text-decoration:none;cursor:default}
+    #row-result{padding:1rem;background:#eff7d5;border-inline-start:4px solid var(--pine);margin-block-start:1rem}
+    #row-result p{margin-block-start:.4rem}
+    footer{border-block-start:1px solid var(--line);padding-block:1.5rem 3rem}
+    nav{display:flex;flex-wrap:wrap;gap:.1rem 1.75rem;margin-top:.55rem}
+    nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration-thickness:1px}
+    a:hover,button:enabled:hover{color:var(--rust)}[data-compare]:enabled:hover{background:#152721;color:#fff}
+    @media(max-width:770px){
+      .layout{grid-template-columns:minmax(0,1fr);padding-block:1.25rem 1.75rem;gap:1.25rem}
+      header{padding-block:.5rem}.slip{display:none}.status{font-size:.95rem}
+      p.lead{margin-top:.55rem;max-inline-size:none}.status button{min-height:44px}
+      .fields>span{font-size:.88rem}.row{border-block-end:1px dashed var(--line);padding-bottom:.25rem}h2{font-size:1.16rem}
+      nav{display:grid;gap:.2rem}#panel{padding-top:.55rem}
     }
-    a {
-      display: inline-block; margin-top: 14px; padding: 12px 24px;
-      border-radius: 10px; background: #d97736; color: #070709;
-      text-decoration: none; font-weight: 800;
-    }
+    @media(max-width:400px){.fields{grid-template-columns:10ch 10ch auto}textarea{tab-size:10}}
+    @media(max-width:365px){h1{font-size:1.85rem}#panel{padding:.65rem}.fields>span{font-size:.82rem}}
   </style>
 </head>
 <body>
-  <div>
-    <h1>زرار | Zorar</h1>
-    <p>جاري تحويلك إلى المتجر المباشر...</p>
-    <a href="https://publication-cruises-manner-rug.trycloudflare.com/">افتح متجر زرار الآن</a>
+  <div class="frame">
+    <header>
+      <div class="brand" dir="ltr"><svg id="switch" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Zorar">
+ <defs>
+  <linearGradient id="copper" x2=".82" y2="1">
+   <stop stop-color="#fff1ce"/><stop offset=".23" stop-color="#ef995e"/><stop offset=".43" stop-color="#a64821"/><stop offset=".62" stop-color="#ffd6a0"/><stop offset=".82" stop-color="#df783e"/><stop offset="1" stop-color="#703016"/>
+  </linearGradient>
+  <linearGradient id="wall">
+   <stop stop-color="#50200e"/><stop offset=".09" stop-color="#e68748"/><stop offset=".2" stop-color="#833917"/><stop offset=".69" stop-color="#431909"/><stop offset=".91" stop-color="#ac5021"/><stop offset="1" stop-color="#381908"/>
+  </linearGradient>
+  <linearGradient id="stone" x2=".55" y2="1">
+   <stop stop-color="#423d39"/><stop offset=".48" stop-color="#201f20"/><stop offset="1" stop-color="#09090b"/>
+  </linearGradient>
+  <path id="z" d="M31 42 43 28H98L94 42 56 77H97L85 91H30L34 77 72 42Z M29 68 35 52H53L36 68Z M99 51 93 67H75L92 51Z"/>
+  <clipPath id="cut"><use href="#z"/></clipPath>
+ </defs>
+ <rect x="2" y="8" width="124" height="117" rx="29" fill="#070708" stroke="url(#copper)" stroke-width="3"/>
+ <rect x="7" y="13" width="114" height="106" rx="24" fill="#100b09" stroke="#5c3927"/>
+ <g id="cap">
+  <rect x="10" y="13" width="108" height="101" rx="21" fill="url(#wall)"/>
+  <rect x="10" y="4" width="108" height="101" rx="21" fill="url(#stone)" stroke="url(#copper)" stroke-width="3"/>
+  <rect x="15" y="9" width="98" height="91" rx="16" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <g transform="translate(0 -5)">
+   <use href="#z" y="2" fill="#090504" stroke="#080504" stroke-width="2"/>
+   <use href="#z" y="1.5" fill="#763419"/>
+   <use href="#z" fill="url(#copper)" stroke="#ffc991" stroke-width=".6"/>
+   <path d="M32 41 43 28H97M57 77H96" fill="none" stroke="#fff0cf" stroke-width="1.3"/>
+   <g clip-path="url(#cut)"><path id="glint" d="M-20 20H-7L-40 100H-53Z" fill="#fff6db" opacity=".8"/></g>
+  </g>
+ </g>
+</svg>
+ Zorar</div>
+      <button type="button" class="lang" hidden><span class="ar">English</span><span class="en">العربية</span></button>
+    </header>
+    <div id="waiting" role="status"><strong>بنفتح أدوات زرار…</strong><i aria-hidden="true"></i></div>
+    <main>
+      <div class="status" role="status">
+        <span class="ar">تعذّر فتح الموقع المباشر.</span><span class="en">The live site couldn’t be reached.</span>
+        <button id="retry" type="button"><span class="ar">إعادة المحاولة</span><span class="en">Try again</span></button>
+      </div>
+      <noscript><p>الفحص يحتاج جافاسكريبت. <a href="https://publication-cruises-manner-rug.trycloudflare.com/">افتح الموقع المباشر</a></p></noscript>
+      <div class="layout">
+        <section>
+          <h1><span class="ar">الطلب ده اتحسب مرتين؟</span><span class="en">Did you count it twice?</span></h1>
+          <p class="lead"><span class="ar">قارن رقم الطلب والحالة والمبلغ. الفحص المجاني شغّال هنا على جهازك، من غير رفع ملف.</span><span class="en">Compare order IDs, statuses and amounts. The free check works right here, with no upload.</span></p>
+          <div class="slip" dir="ltr" aria-hidden="true"><p>ORD-0002 <i></i> 595</p><p>ORD-0002 <i></i> 595</p></div>
+        </section>
+        <section id="panel" aria-labelledby="lab" hidden>
+          <div class="row"><h2 id="lab"><span class="ar">افحص طلباتك مجانًا</span><span class="en">Check orders free</span></h2>
+            <button type="button" data-demo><span class="ar">جرّب المثال</span><span class="en">Try sample</span></button>
+          </div>
+          <label for="order-rows"><span class="ar">الصق ٣ أعمدة من Excel بالترتيب ده</span><span class="en">Paste three Excel columns in this order</span></label>
+          <div class="fields" id="fields">
+            <span><span class="ar">رقم الطلب</span><span class="en">Order ID</span></span>
+            <span><span class="ar">الحالة</span><span class="en">Status</span></span>
+            <span><span class="ar">المبلغ</span><span class="en">Amount</span></span>
+          </div>
+          <textarea id="order-rows" rows="4" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" translate="no" data-gramm="false" dir="ltr" wrap="off" aria-describedby="fields note"></textarea>
+          <p id="note" class="note"><span class="ar">لحد ٥٠٠ صف بعملة واحدة. كل طلب في صف، من غير عناوين أو بيانات عملاء.</span><span class="en">Up to 500 rows in one currency, one row per order. Omit headers and customer details.</span></p>
+          <div class="commands">
+            <button type="button" data-compare><span class="ar">افحص الصفوف</span><span class="en">Run check</span></button>
+            <button type="button" data-clear disabled><span class="ar">امسح البيانات</span><span class="en">Clear data</span></button>
+          </div>
+          <div id="row-result" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </section>
+      </div>
+      <footer>
+        <h2><span class="ar">مراجعة الملفات على المنصات</span><span class="en">File reviews on other platforms</span></h2>
+        <nav>
+          <a href="https://kafiil.com/service/259583" rel="noreferrer noopener" target="_blank"><span class="ar">طلبات المبيعات على كاف</span><span class="en">Sales orders on Kaf</span></a>
+          <a href="https://kafiil.com/service/265217" rel="noreferrer noopener" target="_blank"><span class="ar">الفواتير على كاف</span><span class="en">Invoices on Kaf</span></a>
+          <a href="https://nafezly.com/service/127023" rel="noreferrer noopener" target="_blank"><span class="ar">الفواتير على نفذلي</span><span class="en">Invoices on Nafezly</span></a>
+        </nav>
+      </footer>
+    </main>
   </div>
+  <script>
+  (function () {
+    var doc = document.documentElement;
+    var lang = document.querySelector('.lang');
+    lang.hidden = false;
+    lang.onclick = function () {
+      var english = doc.lang === 'ar';
+      doc.lang = english ? 'en' : 'ar';
+      doc.dir = english ? 'ltr' : 'rtl';
+      document.title = english ? 'Zorar • Order checker' : 'زرار • فحص الطلبات';
+    };
+    document.querySelector('#retry').onclick = function () {
+      // A reload may pick up a newly registered tunnel. Do not discard work silently.
+      var field = document.querySelector('#order-rows');
+      var message = doc.lang === 'ar' ? 'إعادة المحاولة هتمسح الصفوف الملصوقة. تكمّل؟' : 'Trying again clears your pasted rows. Continue?';
+      if (!field.value.trim() || window.confirm(message)) window.location.reload();
+    };
+    // This is a comparison of three pasted columns, not a complete sales ledger.
+// Keep raw values out of the result, form fields, storage, logs and network.
+const digits = text => text.replace(/[٠-٩۰-۹]/g, c =>
+  String(c.charCodeAt(0) - (c >= '۰' ? 1776 : 1632)));
+const safeText = field => field.length > 0 && field.length <= 100 &&
+  !/[\x00-\x1f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069"<>]/.test(field);
+
+function amountKey(raw) {
+  const value = digits(raw).replace('٫','.');
+  // Ambiguous thousands/decimal separators should never cause a false match.
+  if (!/^\d{1,12}(?:\.\d{1,2})?$/.test(value)) return null;
+  const [whole, cents = ''] = value.split('.');
+  return whole.replace(/^0+(?=\d)/,'') + '.' + cents.padEnd(2,'0');
+}
+
+function compareRows(input) {
+  if (input.length > 120000) return {error:'limit'};
+  const lines = input.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/);
+  while (lines.length && !lines.at(-1).trim()) lines.pop();
+  if (!lines.length) return {error:'empty'};
+  if (lines.length > 500) return {error:'limit'};
+  const groups = new Map();
+  let count = 0;
+  for (const [idx, line] of lines.entries()) {
+    if (!line.trim()) continue;
+    const row = idx + 1;
+    const fields = line.split('\t').map(part => part.trim());
+    if (fields.length !== 3 || !safeText(fields[0]) || !safeText(fields[1]))
+      return {error:'fields', row};
+    const amount = amountKey(fields[2]);
+    if (amount === null) return {error:'amount', row};
+    // Preserve leading zeros and punctuation. Only casing, outer spaces and
+    // digit shapes are ignored. Different status labels require human review.
+    const id = digits(fields[0]).toUpperCase();
+    const signature = JSON.stringify([fields[1].toLowerCase(), amount]);
+    if (!groups.has(id)) groups.set(id, {rows:[], signatures:new Set()});
+    const group = groups.get(id);
+    group.rows.push(row);
+    group.signatures.add(signature);
+    count++;
+  }
+  if (!count) return {error:'empty'};
+  const copies = [], conflicts = [];
+  for (const group of groups.values()) {
+    if (group.signatures.size > 1) conflicts.push(...group.rows);
+    else copies.push(...group.rows.slice(1));
+  }
+  const numeric = (a,b) => a-b;
+  return {count, unique:groups.size, copies:copies.sort(numeric), conflicts:conflicts.sort(numeric)};
+}
+
+const messages = {
+  empty: ['الصق الصفوف أولًا أو جرّب المثال.', 'Paste some rows or use the example.'],
+  limit: ['الحد ٥٠٠ صف و١٢٠ ألف حرف في المرة. قسّم الكشف وجمّع كل رقم طلب في نفس الجزء.',
+          'Limit of 500 rows and 120,000 characters. Keep all instances of each order together.'],
+  fields: ['انسخ ٣ خلايا من كل صف في Excel بالترتيب الموضّح، من غير العناوين أو بيانات العملاء.',
+           'Copy three cells per row from Excel in the order shown. Omit headers and customer details.'],
+  amount: ['اكتب المبلغ بالأرقام فقط، مثل ١٩٥ أو 195.50، من غير فواصل آلاف أو رمز عملة.',
+           'Use a plain amount such as 195 or 195.50 without thousands separators or a currency symbol.']
+};
+
+function attachReview(panel) {
+  const field = panel.querySelector('#order-rows');
+  const result = panel.querySelector('#row-result');
+  const reset = panel.querySelector('[data-clear]');
+  const demo = panel.querySelector('[data-demo]');
+  const check = panel.querySelector('[data-compare]');
+  const pair = (ar,en) => '<span class="ar">'+ar+'</span><span class="en">'+en+'</span>';
+  const number = x => x.toLocaleString('ar-EG');
+  const line = (ar,en) => '<p>'+pair(ar,en)+'</p>';
+
+  function reveal() {
+    if (result.getBoundingClientRect().bottom + 18 > window.innerHeight) {
+      result.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+  }
+
+  function clearResults() {
+    field.removeAttribute('aria-invalid');
+    result.replaceChildren();
+    result.hidden = true;
+    reset.disabled = !field.value;
+  }
+  function compare() {
+    clearResults();
+    const res = compareRows(field.value);
+    result.hidden = false;
+    if (res.error) {
+      field.setAttribute('aria-invalid','true');
+      const [ar,en] = messages[res.error];
+      const at = res.row ? pair('صف '+number(res.row)+' · ','Row '+res.row+' · ') : '';
+      result.innerHTML = '<p><b>'+at+'</b>'+pair(ar,en)+'</p>';
+      reveal();
+      return;
+    }
+    const {count,unique,copies,conflicts} = res;
+    // Only derived integer counts and line numbers are inserted.
+    const list = (items,arabic) => items.slice(0,20).map(n=>arabic?number(n):n)
+      .join(arabic?'، ':', ')+(items.length>20?' …':'');
+    let content = '<strong>'+pair('عدد الصفوف '+number(count)+' · أرقام طلبات مختلفة '+number(unique),
+      'Rows '+count+' · Distinct order IDs '+unique)+'</strong>';
+    if (copies.length) content += line(
+      'صفوف زيادة متطابقة في الأعمدة التلاتة · '+list(copies,true),
+      'Extra rows matching all three fields ('+copies.length+') — '+list(copies,false));
+    if (conflicts.length) content += line(
+      'نفس الرقم مع اختلاف المبلغ أو الحالة · '+list(conflicts,true),
+      'Rows with conflicting amounts or statuses ('+conflicts.length+') — '+list(conflicts,false));
+    if (!copies.length && !conflicts.length) content += line(
+      'مافيش رقم طلب متكرّر في الصفوف دي.', 'These rows have no repeated order IDs.');
+    if (copies.length || conflicts.length) content += line(
+      'دي أرقام الصفوف بترتيب اللصق. راجع باقي الأعمدة قبل أي حذف.'+(Math.max(copies.length, conflicts.length)>20?' بنعرض أول ٢٠ صف من كل نوع.':''),
+      'Numbers follow the pasted lines. Check the other columns before deleting anything.'+(Math.max(copies.length, conflicts.length)>20?' Showing the first 20 positions per type.':''));
+    result.innerHTML = content;
+    reveal();
+  }
+  field.addEventListener('input',clearResults);
+  check.addEventListener('click',compare);
+  reset.addEventListener('click',()=>{field.value='';clearResults();field.focus()});
+  demo.addEventListener('click',()=>{
+    if (field.value.trim()) return;
+    const delivered = document.documentElement.lang==='ar'?'مسلّم':'Delivered';
+    const returned = document.documentElement.lang==='ar'?'مرتجع':'Returned';
+    field.value = [['ORD-0002',delivered,595],['ORD-0002',delivered,595],
+      ['ORD-0003',delivered,195],['ORD-0003',returned,195]].map(r=>r.join('\t')).join('\n');
+    compare();
+    demo.disabled=true;
+  });
+  field.addEventListener('input',()=>{demo.disabled=!!field.value.trim()});
+  reset.addEventListener('click',()=>{demo.disabled=false});
+  window.addEventListener('pagehide',()=>{field.value='';clearResults();demo.disabled=false});
+  clearResults();
+  panel.hidden=false;
+}
+
+
+    attachReview(document.querySelector('#panel'));
+  })();
+  </script>
 </body>
 </html>
