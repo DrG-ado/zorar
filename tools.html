@@ -15,7 +15,7 @@
       // A URL fragment is invisible to the store server. Resolve campaigns
       // before the first request, including the flag that excludes QA visits.
       var fragment = window.location.hash;
-      var match = /^#src=(cod|clinic|demo|facebook|instagram|tiktok|whatsapp|groups|warm|mostaql|referral|qa|fb-calc|ig-calc|fb-audit|ig-audit|fb-clinic|ig-clinic)(?:&qa=1)?$/.exec(fragment);
+      var match = /^#src=(cod|clinic|demo|facebook|instagram|tiktok|whatsapp|groups|warm|mostaql|referral|qa|fb-calc|ig-calc|fb-audit|ig-audit|fb-orders|ig-orders|tt-orders|fb-clinic|ig-clinic)(?:&qa=1)?$/.exec(fragment);
       if (match) {
         var source = match[1];
         var params = dest.searchParams;
@@ -33,7 +33,7 @@
           } else if (source.endsWith('-clinic')) {
             params.set('product', 'clinic-system');
             dest.hash = 'clinic-plans';
-          } else if (source === 'demo' || source.endsWith('-audit')) {
+          } else if (source === 'demo' || source.endsWith('-audit') || source.endsWith('-orders')) {
             dest.hash = 'free-hub';
           }
         }
